@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClimateSense - Daily Insights. Greener decisions.</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+       
+        .hero-image .image-wrap { position: relative; display: block; max-width: 100%; }
+        .hero-video { display: block; width: 100%; height: auto; border-radius: 8px; object-fit: cover; }
+        .hero-img { display: block; width: 100%; height: auto; border-radius: 8px; }
+        .overlay-buttons { position: absolute; inset: 0; pointer-events: none; }
+        .float-btn {
+            position: absolute;
+            pointer-events: auto; /* allow clicking */
+            /* larger, bolder appearance */
+            background: linear-gradient(180deg, rgba(6,140,97,0.98), rgba(4,120,87,0.95));
+            color: #fff;
+            border: 0;
+            
+            padding: 18px 26px; 
+            border-radius: 36px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 18px 40px rgba(2,48,36,0.32);
+            transition: transform 200ms cubic-bezier(.2,.9,.2,1), box-shadow 200ms;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 20px; 
+            backdrop-filter: blur(4px);
+        }
+        
+        .float-btn i { font-size: 22px; width: 22px; height: 22px; display: inline-block; }
+        .float-btn .btn-label { display: inline-block; line-height: 1; }
+        .float-btn:focus { outline: 3px solid rgba(255,255,255,0.9); outline-offset: 3px; }
+        .float-btn:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 22px 54px rgba(2,48,36,0.38); }
+
+        
+        @keyframes floatY {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-12px); } /* was -8px */
+            100% { transform: translateY(0); }
+        }
+
+        
+        #btn-rainfall { top: 8%; left: 6%; animation: floatY 4s ease-in-out infinite; }
+        #btn-humidity { top: 8%; right: 6%; animation: floatY 4.6s ease-in-out -0.6s infinite; }
+        #btn-temperature { bottom: 8%; right: 8%; animation: floatY 3.8s ease-in-out -0.2s infinite; }
+
+        
+        @media (max-width: 900px) {
+            
+            .float-btn { padding: 14px 20px; font-size: 18px; gap: 10px; }
+            .float-btn i { font-size: 20px; width: 20px; height: 20px; }
+        }
+        @media (max-width: 520px) {
+            
+            #btn-rainfall { top: 6%; left: 6%; }
+            #btn-humidity { top: 6%; right: 6%; }
+           
+            #btn-temperature { top: auto; bottom: 6%; left: 50%; transform: translateX(-50%); }
+            .float-btn { padding: 12px 14px; font-size: 16px; gap: 8px; }
+            .float-btn i { font-size: 18px; width: 18px; height: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="logo-top">
+                <!-- logo.jpg will be used as site logo; place logo.jpg next to index.html for it to load -->
+                <img src="logo.jpg" alt="ClimateSense logo" class="site-logo" onerror="this.style.display='none'">
+                <span class="logo-text">ClimateSense</span>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="nav-left">
+                <div class="logo-icon">
+                    <!-- small nav logo; decorative if brand name is present -->
+                    <img src="logo.jpg" alt="" class="nav-logo" onerror="this.style.display='none'">
+                </div>
+                <span class="brand-name">ClimateSense</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="weather.html" class="nav-link">Weather</a>
+                <a href="air.html" class="nav-link">Air Quality</a>
+                <a href="plant.html" class="nav-link">Plants</a>
+                <a href="about.html" class="nav-link">About</a>
+            </div>
+            <a href="login.html" class="sign-in-btn">Sign In</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="tagline">Daily Insights. Greener decisions.</p>
+            <h1 class="hero-title">Predict and improve your environment</h1>
+            <p class="hero-subtitle">Live weather and air metrics, carbon sequestration reports, and an indoor plant app—presented with a calm, nature-first aesthetic.</p>
+        </div>
+        <div class="hero-image">
+            <div class="image-wrap">
+                <video id="hero-video" autoplay muted loop playsinline class="hero-video">
+                    <source src="compressHome video.mp4" type="video/mp4">
+                    <!-- Fallback for browsers that don't support video -->
+                    <img src="Home video.mp4" alt="Mountain landscape" class="hero-img" onerror="this.style.display='none'">
+                </video>
+                
+                <div class="overlay-buttons" aria-hidden="false">
+                    <button class="float-btn" id="btn-rainfall" type="button" aria-label="Show rainfall details">
+                        <i class="fas fa-cloud-rain" aria-hidden="true"></i>
+                        <span class="btn-label">Rainfall</span>
+                    </button>
+                    <button class="float-btn" id="btn-humidity" type="button" aria-label="Show humidity details">
+                        <i class="fas fa-tint" aria-hidden="true"></i>
+                        <span class="btn-label">Humidity</span>
+                    </button>
+                    <button class="float-btn" id="btn-temperature" type="button" aria-label="Show temperature details">
+                        <i class="fas fa-thermometer-half" aria-hidden="true"></i>
+                        <span class="btn-label">Temperature</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+        <div class="welcome-container">
+            <div class="welcome-left">
+                <h2>Welcome to ClimateSense.</h2>
+                <p>ClimateSense brings together weather forecasts, air quality, and carbon solutions so anyone can understand conditions and take action. Explore quick-read cards for today, then open dedicated pages for deeper trends and guidance.</p>
+                <div class="action-buttons">
+                    <button class="action-btn">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Set location
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-calendar-alt"></i>
+                        Choose date range
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-download"></i>
+                        Export data
+                    </button>
+                </div>
+            </div>
+            <div class="welcome-right">
+                <h3>How-to Guide</h3>
+                <ol class="guide-list">
+                    <li>Start here: Review the overview cards for rainfall, temperature, humidity, wind, SPM, GHGs, sequestration, and indoor air.</li>
+                    <li>Dive deeper: Use the top navigation to open Weather, Air Quality, Carbon, Plants, Articles, Policies, or Reviews.</li>
+                    <li>Personalize: Set your location and time window on each page to tailor predictions and tips.</li>
+                    <li>Learn & act: Read short articles, check policy briefs, and follow suggested actions for better outcomes.</li>
+                    <li>Share back: Visit Reviews to see community feedback or add your own experience.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- Today's Overview -->
+    <section class="overview-section">
+        <h2 class="section-title">Today's Overview</h2>
+        <div class="overview-grid" id="overview-grid">
+            <!-- Cards will be populated by JavaScript -->
+            <div class="overview-card">
+                <div class="card-icon">
+                    <i class="fas fa-cloud-rain"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">Rainfall</div>
+                    <div class="card-value" id="rainfall-value">-- mm</div>
+                    <div class="card-detail" id="rainfall-detail">Loading...</div>
+                    <a href="#" class="view-details">View details</a>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon">
+                    <i class="fas fa-thermometer-half"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">Temperature</div>
+                    <div class="card-value" id="temperature-value">-- °C</div>
+                    <div class="card-detail" id="temperature-detail">Loading...</div>
+                    <a href="#" class="view-details">View details</a>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">Humidity</div>
+                    <div class="card-value" id="humidity-value">-- %</div>
+                    <div class="card-detail" id="humidity-detail">Loading...</div>
+                    <a href="#" class="view-details">View details</a>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon">
+                    <i class="fas fa-wind"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">Wind Speed</div>
+                    <div class="card-value" id="wind-value">-- km/h</div>
+                    <div class="card-detail" id="wind-detail">Loading...</div>
+                    <a href="#" class="view-details">View details</a>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon">
+                    <i class="fas fa-smog"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">SPM (PM2.5)</div>
+                    <div class="card-value" id="spm-value">-- µg/m³</div>
+                    <div class="card-detail" id="spm-detail">Loading...</div>
+                    <a href="#" class="view-details">View details</a>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon">
+                    <i class="fas fa-industry"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">GHG (CO2e)</div>
+                    <div class="card-value" id="ghg-value">-- ppm</div>
+                    <div class="card-detail" id="ghg-detail">Loading...</div>
+                    <a href="#" class="view-details">View details</a>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">Carbon Sequestration</div>
+                    <div class="card-value" id="sequestration-value">-- t/yr</div>
+                    <div class="card-detail" id="sequestration-detail">Loading...</div>
+                    <a href="#" class="view-details">View details</a>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">Indoor Air Score</div>
+                    <div class="card-value" id="indoor-air-value">-- /100</div>
+                    <div class="card-detail" id="indoor-air-detail">Loading...</div>
+                    <a href="#" class="view-details">View details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carbon Solutions Section -->
+    <section class="carbon-section">
+        <div class="carbon-header">
+            <h2 class="section-title">Carbon solutions</h2>
+            <p class="section-subtitle">Track projects and offsets with simple reports.</p>
+        </div>
+        <div class="carbon-grid">
+            <div class="carbon-card">
+                <div class="carbon-icon">
+                    <i class="fas fa-tree"></i>
+                </div>
+                <div class="carbon-content">
+                    <h3>Community Forest</h3>
+                    <div class="carbon-value" id="forest-value">+320</div>
+                    <a href="#" class="view-details">View details</a>
+                </div>
+            </div>
+            <div class="carbon-card">
+                <div class="carbon-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="carbon-content">
+                    <h3>Soil Carbon</h3>
+                    <div class="carbon-value" id="soil-value">+140</div>
+                    <a href="#" class="view-details">View details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Indoor Plant App Section -->
+    <section class="plant-app-section">
+        <div class="plant-header">
+            <h2 class="section-title">Indoor Plant App</h2>
+            <p class="section-subtitle">Pick plants, see impact, and monitor your indoor air.</p>
+        </div>
+        <div class="plant-app-container">
+            <div class="plant-app-preview">
+                <div class="app-panel main-panel">
+                    <div class="app-placeholder">
+                        <i class="fas fa-leaf"></i>
+                        <p>Plant Dashboard</p>
+                    </div>
+                </div>
+                <div class="app-panels">
+                    <div class="app-panel small-panel"></div>
+                    <div class="app-panel small-panel"></div>
+                    <div class="app-panel small-panel"></div>
+                </div>
+            </div>
+            <div class="plant-actions">
+                <button class="open-app-btn">Open App</button>
+                <a href="#" class="learn-more-link">Learn more</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">Explore detailed pages</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Set video playback speed to 1.5x (50% faster)
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.getElementById('hero-video');
+            if (video) {
+                video.playbackRate = 1.5;
+                // Ensure speed is maintained after any user interaction
+                video.addEventListener('play', function() {
+                    if (video.playbackRate !== 1.5) {
+                        video.playbackRate = 1.5;
+                    }
+                });
+            }
+        });
+    </script>
+    <script>
+        function updateWeatherOverview(lat, lon) {
+            const apiKey = 'd66bd34d91995e3dbbb309f44277552c';
+            const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${apiKey}`;
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('rainfall-value').textContent = (data.rain && data.rain['1h']) ? `${data.rain['1h']} mm` : '0 mm';
+                    document.getElementById('rainfall-detail').textContent = `Chance ${(data.clouds ? data.clouds.all : 0)}%`;
+                    document.getElementById('temperature-value').textContent = `${Math.round(data.main.temp)} °C`;
+                    document.getElementById('temperature-detail').textContent = `Feels ${Math.round(data.main.feels_like)}°C`;
+                    document.getElementById('humidity-value').textContent = `${data.main.humidity} %`;
+                    document.getElementById('humidity-detail').textContent = `Comfort ${Math.round(data.main.humidity/10)}/10`;
+                    document.getElementById('wind-value').textContent = `${Math.round(data.wind.speed)} km/h`;
+                    document.getElementById('wind-detail').textContent = `${data.wind.deg ? ['N','NE','E','SE','S','SW','W','NW'][Math.round(data.wind.deg/45)%8] : ''}`;
+                });
+        }
+        function getLocationAndUpdateWeather() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(pos) {
+                    updateWeatherOverview(pos.coords.latitude, pos.coords.longitude);
+                }, function() {
+                    // Default to San Francisco
+                    updateWeatherOverview(37.7749, -122.4194);
+                });
+            } else {
+                updateWeatherOverview(37.7749, -122.4194);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', getLocationAndUpdateWeather);
+        </script>
+    </body>
+    </html>
+

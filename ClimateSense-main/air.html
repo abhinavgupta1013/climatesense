@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClimateSense - Air Quality</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="air.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="Live air quality: PM2.5, PM10, O3, NO2, SO2, CO with AQI and advisories.">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="logo-top">
+                <!-- site logo: place logo.jpg in the same folder as this file -->
+                <img src="logo.jpg" alt="ClimateSense logo" class="site-logo" onerror="this.style.display='none'">
+                <span class="logo-text">ClimateSense</span>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="nav-left">
+                <div class="logo-icon">
+                    <!-- small nav logo; decorative if brand name is present -->
+                    <img src="logo.jpg" alt="" class="nav-logo" onerror="this.style.display='none'">
+                </div>
+                <span class="brand-name">ClimateSense</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="weather.html" class="nav-link">Weather</a>
+                <a href="air.html" class="nav-link active">Air Quality</a>
+                <a href="plant.html" class="nav-link">Plants</a>
+                <a href="about.html" class="nav-link">About</a>
+            </div>
+                <a href="login.html" class="sign-in-btn">Sign In</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="aq-hero">
+        <div class="aq-hero-left">
+            <h1 class="aq-title">Air quality — track particles and gases in real time</h1>
+            <p class="aq-subtitle">Live readings for PM2.5, PM10, O3, NO2, SO2, and CO with health-based AQI, sources, trends, and practical actions.</p>
+        </div>
+        <div class="aq-hero-right">
+            <!-- Local image from Downloads inserted here; using file:// URL for local preview. If the file is missing the image will hide and the decorative sparkle remains. -->
+            <img src="file:///C:/Users/LENOVO/Downloads/The carbon footprint of beef production.jpeg" alt="Air quality graphic" class="hero-graphic-img" onerror="this.style.display='none'">
+            <div class="aq-map-sparkle" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="aq-filters">
+        <div class="aq-filters-grid">
+            <div class="filter-item">
+                <label for="aq-location">Location</label>
+                <div class="input-wrapper">
+                    <input id="aq-location" type="text" placeholder="Enter city or place" />
+                    <button class="clear-btn" id="aq-clear"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+            <div class="filter-item">
+                <label for="aq-range">Range</label>
+                <div class="select-wrapper">
+                    <select id="aq-range">
+                        <option value="24">Last 24 hours</option>
+                        <option value="72">Last 72 hours</option>
+                        <option value="168">Last 7 days</option>
+                    </select>
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+            <div class="filter-item">
+                <label for="aq-radius">Radius</label>
+                <div class="select-wrapper">
+                    <select id="aq-radius">
+                        <option value="5000">5 km</option>
+                        <option value="10000" selected>10 km</option>
+                        <option value="25000">25 km</option>
+                    </select>
+                    <i class="fas fa-location-crosshairs"></i>
+                </div>
+            </div>
+            <div class="filter-item">
+                <label for="aq-standard">AQI Standard</label>
+                <div class="select-wrapper">
+                    <select id="aq-standard">
+                        <option value="in" selected>India (NAQI)</option>
+                        <option value="us">US (EPA)</option>
+                    </select>
+                    <i class="fas fa-scale-balanced"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Cards -->
+    <section class="aq-overview">
+        <h2 class="section-title">Emissions overview</h2>
+        <div class="aq-cards">
+            <div class="aq-card large">
+                <div class="aq-card-header">
+                    <span>Composite AQI</span>
+                    <div class="chip" id="aq-dominant">--</div>
+                </div>
+                <div class="aq-aqi-value" id="aqi-value">--</div>
+                <div class="aq-aqi-band" id="aqi-band">--</div>
+                <canvas id="aqi-24h" class="aq-spark" height="60"></canvas>
+            </div>
+            <div class="aq-card">
+                <div class="aq-card-header"><span>Industrial CO₂e</span><div class="chip">trend</div></div>
+                <div class="aq-metric" id="metric-industrial">--</div>
+                <button class="mini-btn">Detail</button>
+            </div>
+            <div class="aq-card">
+                <div class="aq-card-header"><span>Transport CO₂e</span><div class="chip">trend</div></div>
+                <div class="aq-metric" id="metric-transport">--</div>
+                <button class="mini-btn">Estimate</button>
+            </div>
+            <div class="aq-card small">
+                <div class="aq-card-header"><span>Receptor distance</span></div>
+                <div class="aq-mini" id="metric-receptor">-- km</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sources & Sensors -->
+    <section class="aq-sources">
+        <h2 class="section-title">Sources & sensors</h2>
+        <div class="sources-grid">
+            <div class="source-box">
+                <div class="box-header">Recent stations</div>
+                <ul class="station-list" id="station-list"></ul>
+            </div>
+            <div class="source-box">
+                <div class="box-header">Sensor coverage</div>
+                <div class="coverage" id="coverage">-- active sensors</div>
+                <button class="mini-btn" id="refresh-coverage">Refresh</button>
+            </div>
+            <div class="source-box">
+                <div class="box-header">Geography</div>
+                <div class="mini-map" id="mini-map" style="width:100%;height:180px;"></div>
+                <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
+                <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+                <script>
+                function showMapboxLocation(lat, lon) {
+                    mapboxgl.accessToken = 'pk.eyJ1IjoiYWxleGNoYW4xMiIsImEiOiJjbWcyaDYxamMwdmthMmtxd29mbnRiOXlzIn0.W9KJA_b7uAvAShxEwhjM2g';
+                    const mapDiv = document.getElementById('mini-map');
+                    mapDiv.innerHTML = '';
+                    const map = new mapboxgl.Map({
+                        container: 'mini-map',
+                        style: 'mapbox://styles/mapbox/streets-v11',
+                        center: [lon, lat],
+                        zoom: 12
+                    });
+                    new mapboxgl.Marker().setLngLat([lon, lat]).addTo(map);
+                }
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function(pos) {
+                        showMapboxLocation(pos.coords.latitude, pos.coords.longitude);
+                    }, function() {
+                        showMapboxLocation(37.7749, -122.4194);
+                    });
+                } else {
+                    showMapboxLocation(37.7749, -122.4194);
+                }
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training / History Table -->
+    <section class="aq-table">
+        <h2 class="section-title">Recent measurements</h2>
+        <div class="table-container">
+            <table class="aq-data-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>PM2.5</th>
+                        <th>PM10</th>
+                        <th>O₃</th>
+                        <th>NO₂</th>
+                        <th>SO₂</th>
+                        <th>CO</th>
+                        <th>Station</th>
+                    </tr>
+                </thead>
+                <tbody id="aq-tbody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Actions -->
+    <section class="aq-actions">
+        <h2 class="section-title">Actions & mitigation</h2>
+        <div class="actions-grid">
+            <div class="action-card">
+                <i class="fas fa-wind"></i>
+                <div>
+                    <h3>Energy efficiency</h3>
+                    <p id="act-eff">—</p>
+                </div>
+            </div>
+            <div class="action-card">
+                <i class="fas fa-bus"></i>
+                <div>
+                    <h3>Transit switching</h3>
+                    <p id="act-transit">—</p>
+                </div>
+            </div>
+            <div class="action-card">
+                <i class="fas fa-industry"></i>
+                <div>
+                    <h3>Leak detection</h3>
+                    <p id="act-leak">—</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-copyright">© 2025 ClimateSense</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy</a>
+                <a href="#" class="footer-link">Terms</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="air.js"></script>
+</body>
+</html>
+
+

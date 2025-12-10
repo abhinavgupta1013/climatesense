@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClimateSense - Indoor Plants</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="plant.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div class="logo-top">
+                <!-- logo.jpg inserted here; place logo.jpg in the same folder -->
+                <img src="logo.jpg" alt="ClimateSense logo" class="site-logo" onerror="this.style.display='none'">
+                <span class="logo-text">ClimateSense</span>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="nav-left">
+                <div class="logo-icon">
+                    <img src="logo.jpg" alt="" class="nav-logo" onerror="this.style.display='none'">
+                </div>
+                <span class="brand-name">ClimateSense</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="weather.html" class="nav-link">Weather</a>
+                <a href="air.html" class="nav-link">Air Quality</a>
+                <a href="plant.html" class="nav-link active">Plants</a>
+                <a href="about.html" class="nav-link">About</a>
+            </div>
+                <a href="login.html" class="sign-in-btn">Sign In</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="plant-hero">
+        <div class="plant-hero-left">
+            <h1 class="plant-title">Indoor plants — CO₂ absorption and O₂ emission insights</h1>
+            <p class="plant-subtitle">Explore how common indoor plants contribute to better air. Compare CO₂ uptake rate, O₂ output, and care requirements to optimize your space.</p>
+        </div>
+        <div class="plant-hero-right">
+            <!-- top-right hero image: try local img1.jpeg first, fall back to image1.jpg -->
+            <img src="img1.jpeg" alt="Plants overview" class="hero-graphic-img" onerror="this.onerror=null; this.src='image1.jpg';">
+            <div class="plant-hero-photo" id="plant-hero-photo"></div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="plant-filters">
+        <div class="filters-grid">
+            <div class="filter-item">
+                <label>Space</label>
+                <div class="select-wrapper">
+                    <select id="space-select">
+                        <option value="office">Office • 20m² • 45% RH</option>
+                        <option value="bedroom">Bedroom • 12m² • 55% RH</option>
+                        <option value="living">Living • 25m² • 50% RH</option>
+                    </select>
+                    <i class="fas fa-building"></i>
+                </div>
+            </div>
+            <div class="filter-item">
+                <label>Light level</label>
+                <div class="select-wrapper">
+                    <select id="light-select">
+                        <option value="low">Low (50–200 lux)</option>
+                        <option value="medium" selected>Medium (200–500 lux)</option>
+                        <option value="high">High (500–1000 lux)</option>
+                    </select>
+                    <i class="fas fa-sun"></i>
+                </div>
+            </div>
+            <div class="filter-item">
+                <label>Time horizon</label>
+                <div class="select-wrapper">
+                    <select id="horizon-select">
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+            <div class="filter-item">
+                <label>Sorting</label>
+                <div class="select-wrapper">
+                    <select id="sort-select">
+                        <option value="co2">Highest CO₂ uptake</option>
+                        <option value="o2">Highest O₂ output</option>
+                        <option value="easy">Easiest care</option>
+                    </select>
+                    <i class="fas fa-arrow-up-wide-short"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Your Plant Mix -->
+    <section class="plant-mix">
+        <h2 class="section-title">Your Plant Mix</h2>
+        <div class="mix-grid">
+            <div class="mix-estimate">
+                <div class="mix-header">
+                    <span>Estimated impact</span>
+                    <div class="chip" id="mix-chip">Live</div>
+                </div>
+                <div class="mix-body">
+                    <div class="mix-co2" id="mix-co2">0 g CO₂/day</div>
+                    <div class="mix-o2" id="mix-o2">0 L O₂/day</div>
+                </div>
+                <canvas id="mix-chart" height="60"></canvas>
+            </div>
+            <div class="mix-search">
+                <div class="mix-search-header">
+                    <label>Quick add</label>
+                    <div class="search-box">
+                        <input id="plant-search" type="text" placeholder="Search plants... (e.g., Snake Plant)" />
+                        <button id="plant-add" class="mini-btn">Add</button>
+                    </div>
+                    <small class="hint">Powered by OpenFarm • live images</small>
+                </div>
+                <ul id="search-results" class="search-results"></ul>
+            </div>
+            <div class="mix-map">
+                <div class="box-header">Placement map</div>
+                <div class="mini-map" id="placement-map">Layout your effective zones</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plant Library -->
+    <section class="plant-library">
+        <h2 class="section-title">Plant Library</h2>
+        <div id="library-grid" class="library-grid"></div>
+    </section>
+
+    <!-- Compare -->
+    <section class="plant-compare">
+        <h2 class="section-title">Compare Plants</h2>
+        <div class="compare-grid">
+            <div class="compare-chart">
+                <div class="box-header">CO₂ vs O₂ profile</div>
+                <canvas id="compare-chart" height="180"></canvas>
+            </div>
+            <div class="compare-card">
+                <div class="box-header">Care difficulty</div>
+                <p id="compare-care">Lower is easier</p>
+            </div>
+            <div class="compare-card">
+                <div class="box-header">Allergens & safety</div>
+                <p id="compare-safety">Household compatibility</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data table -->
+    <section class="plant-data">
+        <h2 class="section-title">Plant Data</h2>
+        <div class="table-container">
+            <table class="plant-table">
+                <thead>
+                    <tr>
+                        <th>Plant</th>
+                        <th>CO₂/day</th>
+                        <th>O₂/day</th>
+                        <th>Light</th>
+                        <th>Water</th>
+                        <th>Size</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="plant-table-body"></tbody>
+            </table>
+        </div>
+        <div class="table-actions">
+            <button id="import-openfarm" class="mini-btn"><i class="fas fa-download"></i> Import plant info</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-copyright">© 2025 ClimateSense</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy</a>
+                <a href="#" class="footer-link">Terms</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="plant.js"></script>
+</body>
+</html>
+
+

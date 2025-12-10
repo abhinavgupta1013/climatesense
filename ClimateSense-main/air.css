@@ -1,0 +1,72 @@
+/* Air Quality Page Styles */
+
+.aq-hero {
+	padding: 40px;
+	max-width: 1400px;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: 1.4fr 1fr;
+	gap: 40px;
+	align-items: center;
+}
+
+.aq-title { font-size: 38px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+.aq-subtitle { font-size: 16px; color: var(--text-secondary); }
+.aq-hero-right { height: 180px; border-radius: 12px; overflow: hidden; position: relative; }
+.aq-hero-right .hero-graphic-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+.aq-map-sparkle { width: 100%; height: 100%; background: radial-gradient( circle at 20% 30%, #dff3e1 0, transparent 35%), radial-gradient( circle at 70% 60%, #cfe8ff 0, transparent 35%), var(--beige-medium); filter: contrast(1.05) saturate(1.05); }
+
+.aq-filters { background: var(--beige-medium); border-radius: 12px; padding: 25px 40px; max-width: 1400px; margin: 20px auto 40px; }
+.aq-filters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; align-items: end; }
+.filter-item { display: flex; flex-direction: column; gap: 8px; }
+.filter-item label { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+
+.aq-overview, .aq-sources, .aq-table, .aq-actions { padding: 40px; max-width: 1400px; margin: 0 auto; }
+.aq-cards { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 20px; }
+.aq-card { background: var(--white); border-radius: 12px; padding: 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 12px; }
+.aq-card.large { grid-column: span 1; }
+.aq-card.small { align-items: flex-start; }
+.aq-card-header { display: flex; justify-content: space-between; align-items: center; color: var(--text-secondary); font-size: 13px; }
+.chip { background: var(--beige-light); color: var(--text-primary); border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+.aq-aqi-value { font-size: 48px; font-weight: 800; color: var(--text-primary); }
+.aq-aqi-band { font-size: 14px; color: var(--text-secondary); }
+.aq-metric { font-size: 28px; font-weight: 700; color: var(--text-primary); }
+.aq-mini { font-size: 18px; color: var(--text-secondary); }
+.mini-btn { align-self: flex-start; background: var(--beige-medium); border: none; border-radius: 6px; padding: 8px 12px; cursor: pointer; color: var(--text-primary); }
+.aq-spark { width: 100%; }
+
+.sources-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; }
+.source-box { background: var(--white); border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); padding: 20px; }
+.box-header { font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+.station-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.station-list li { display: flex; justify-content: space-between; color: var(--text-secondary); font-size: 14px; }
+.coverage { color: var(--text-secondary); margin-bottom: 10px; }
+.mini-map { background: var(--beige-medium); border-radius: 8px; height: 150px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font-size: 14px; }
+
+.table-container { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.aq-data-table { width: 100%; border-collapse: collapse; }
+.aq-data-table thead { background: var(--beige-light); }
+.aq-data-table th, .aq-data-table td { padding: 12px 14px; border-bottom: 1px solid var(--beige-medium); text-align: left; font-size: 14px; }
+.aq-data-table tbody tr:hover { background: var(--beige-light); }
+
+.actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.action-card { display: flex; gap: 14px; align-items: center; background: var(--white); border-radius: 12px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.action-card i { font-size: 22px; color: var(--green-dark); }
+.action-card h3 { margin: 0 0 6px 0; font-size: 16px; color: var(--text-primary); }
+.action-card p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+
+@media (max-width: 1024px) {
+	.aq-cards { grid-template-columns: 1fr 1fr; }
+	.sources-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+	.aq-hero { grid-template-columns: 1fr; }
+}
+
+

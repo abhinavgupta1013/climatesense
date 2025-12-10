@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClimateSense - About</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div class="logo-top">
+                <!-- logo.jpg inserted here; place logo.jpg in the same folder -->
+                <img src="logo.jpg" alt="ClimateSense logo" class="site-logo" onerror="this.style.display='none'">
+                <span class="logo-text">ClimateSense</span>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="nav-left">
+                <div class="logo-icon">
+                    <img src="logo.jpg" alt="" class="nav-logo" onerror="this.style.display='none'">
+                </div>
+                <span class="brand-name">ClimateSense</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="weather.html" class="nav-link">Weather</a>
+                <a href="air.html" class="nav-link">Air Quality</a>
+                <a href="plant.html" class="nav-link">Plants</a>
+                <a href="about.html" class="nav-link active">About</a>
+            </div>
+                <a href="login.html" class="sign-in-btn">Sign In</a>
+        </nav>
+    </header>
+
+    <!-- Hero with image on right top corner -->
+    <section class="about-hero">
+        <div class="about-hero-left">
+            <h1 class="about-title">Environmental insights you can act on</h1>
+            <p class="about-subtitle">We combine global weather models, air quality indices, and carbon data to deliver clear predictions and practical guidance for communities, growers, and policymakers.</p>
+        </div>
+        <div class="about-hero-right">
+            <!-- Try local file first; fall back to Unsplash if missing -->
+            <img id="about-hero-img" src="About img.jpeg" alt="Landscape" onerror="this.onerror=null; this.src='https://source.unsplash.com/800x300/?landscape'" />
+        </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="mission">
+        <h2 class="section-title">Our mission</h2>
+        <div class="mission-grid">
+            <div class="mission-card">
+                <div class="mission-header"><i class="fas fa-shield-halved"></i> Transparent climate intelligence</div>
+                <p>Make environmental predictions accessible to everyone—rural, localised, and backed by reputable sources. From daily air quality to long-term carbon planning, our insights empower decisions.</p>
+                <div class="pill-row">
+                    <span class="pill">Open data</span>
+                    <span class="pill">Confidence bands</span>
+                    <span class="pill">Policy context</span>
+                </div>
+                <div class="btn-row">
+                    <a class="mini-btn" href="weather.html">Weather models</a>
+                    <a class="mini-btn" href="air.html">Air & particles</a>
+                    <a class="mini-btn" href="plant.html">Carbon & sequestration</a>
+                </div>
+            </div>
+            <div class="mission-side">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-countries">--</div>
+                    <div class="stat-label">Countries covered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">7-day</div>
+                    <div class="stat-label">Forecast horizon</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-locations">--</div>
+                    <div class="stat-label">Active locations</div>
+                </div>
+                <div class="chip-row">
+                    <span class="chip">Weather</span>
+                    <span class="chip">Air</span>
+                    <span class="chip">Carbon</span>
+                    <span class="chip">Plants</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What users say -->
+    <section class="voices">
+        <h2 class="section-title">What our users say</h2>
+        <div class="voices-grid" id="voices-grid">
+            <!-- Testimonials injected dynamically -->
+        </div>
+    </section>
+
+    <!-- How we work -->
+    <section class="how">
+        <h2 class="section-title">How we work</h2>
+        <div class="how-grid">
+            <div class="how-card">
+                <div class="box-header"><i class="fas fa-database"></i> Open sources</div>
+                <p>Global forecast models, satellite observations, and regional monitors. Air data and policy briefs are assembled from public institutions and peer‑reviewed research.</p>
+            </div>
+            <div class="how-card">
+                <div class="box-header"><i class="fas fa-scale-balanced"></i> Trust & privacy</div>
+                <p>We keep your favourites and preferences private. You can export or delete your data anytime from your account settings.</p>
+                <a href="#" class="learn-more-link">View Privacy Policy</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Share -->
+    <section class="share">
+        <div class="share-box">
+            <div>
+                <h3>Share your experience</h3>
+                <p>Have feedback or a story about how ClimateSense helped you? We'd love to hear it.</p>
+            </div>
+            <button class="open-app-btn" id="open-review">Write a review</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-copyright">© 2025 ClimateSense</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy</a>
+                <a href="#" class="footer-link">Terms</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="about.js"></script>
+</body>
+</html>
+
+

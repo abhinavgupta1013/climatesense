@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClimateSense - Daily Predictions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="weather.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="logo-top">
+                <!-- logo.jpg used as site logo -->
+                <img src="logo.jpg" alt="ClimateSense logo" class="site-logo" onerror="this.style.display='none'">
+                <span class="logo-text">ClimateSense</span>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="nav-left">
+                <div class="logo-icon">
+                    <!-- small nav logo; decorative if brand name is present -->
+                    <img src="logo.jpg" alt="" class="nav-logo" onerror="this.style.display='none'">
+                </div>
+                <span class="brand-name">ClimateSense</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="weather.html" class="nav-link active">Weather</a>
+                <a href="air.html" class="nav-link">Air Quality</a>
+                <a href="plant.html" class="nav-link">Plants</a>
+                <a href="about.html" class="nav-link">About</a>
+            </div>
+                <a href="login.html" class="sign-in-btn">Sign In</a>
+        </nav>
+    </header>
+
+    <!-- Main Title Section -->
+    <section class="weather-hero">
+        <div class="weather-hero-content">
+            <h1 class="weather-main-title">Daily predictions — rain, temperature, humidity, wind, SPM</h1>
+            <p class="weather-description">View day-by-day forecasts and environmental metrics. Compare trends to plan ahead and understand local atmospheric conditions.</p>
+        </div>
+        <div class="weather-hero-graphic">
+            <img src="weather img.jpeg" alt="Weather visualization" class="weather-hero-image">
+        </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section class="filter-bar">
+        <div class="filter-container">
+            <div class="filter-item">
+                <label for="location-input">Location</label>
+                <div class="input-wrapper">
+                    <input type="text" id="location-input" value="India, Salt Lake Sec V"placeholder="Enter location">
+                    <button class="clear-btn" id="clear-location">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="filter-item">
+                <label for="range-select">Range</label>
+                <div class="select-wrapper">
+                    <select id="range-select">
+                        <option value="7">Next 7 days</option>
+                        <option value="14">Next 14 days</option>
+                        <option value="30">Next 30 days</option>
+                    </select>
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+            </div>
+            <div class="filter-item">
+                <label for="model-select">Model</label>
+                <div class="select-wrapper">
+                    <select id="model-select">
+                        <option value="blended">Blended (DHS + Local)</option>
+                        <option value="dhs">DHS Model</option>
+                        <option value="local">Local Model</option>
+                    </select>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+            <div class="filter-item">
+                <label for="units-select">Units</label>
+                <div class="select-wrapper">
+                    <select id="units-select">
+                        <option value="metric">Metric</option>
+                        <option value="imperial">Imperial</option>
+                    </select>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Today at a Glance -->
+    <section class="today-section">
+        <h2 class="section-title">Today at a glance</h2>
+        <div class="today-grid">
+            <div class="today-card">
+                <div class="today-card-header">
+                    <i class="fas fa-cloud-rain"></i>
+                    <span class="today-label">Rainfall</span>
+                </div>
+                <div class="today-value" id="today-rainfall">-- mm</div>
+                <div class="today-detail" id="today-rainfall-detail">Probability: --%</div>
+                <div class="today-chart">
+                    <canvas id="rainfall-chart" width="200" height="40"></canvas>
+                </div>
+            </div>
+            <div class="today-card">
+                <div class="today-card-header">
+                    <i class="fas fa-thermometer-half"></i>
+                    <span class="today-label">Temperature</span>
+                </div>
+                <div class="today-value" id="today-temperature">-- °C</div>
+                <div class="today-detail" id="today-temperature-detail">Min -- • Max --</div>
+                <div class="today-chart">
+                    <canvas id="temperature-chart" width="200" height="40"></canvas>
+                </div>
+            </div>
+            <div class="today-card">
+                <div class="today-card-header">
+                    <i class="fas fa-tint"></i>
+                    <span class="today-label">Humidity</span>
+                </div>
+                <div class="today-value" id="today-humidity">-- %</div>
+                <div class="today-detail" id="today-humidity-detail">Dew point: --°C</div>
+                <div class="today-chart">
+                    <canvas id="humidity-chart" width="200" height="40"></canvas>
+                </div>
+            </div>
+            <div class="today-card">
+                <div class="today-card-header">
+                    <i class="fas fa-wind"></i>
+                    <span class="today-label">Wind</span>
+                </div>
+                <div class="today-value" id="today-wind">-- km/h</div>
+                <div class="today-detail" id="today-wind-detail">Gusts: -- km/h • --</div>
+                <div class="today-chart">
+                    <canvas id="wind-chart" width="200" height="40"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7-Day Forecast -->
+    <section class="forecast-section">
+        <h2 class="section-title">7-day forecast</h2>
+        <div class="forecast-grid">
+            <div class="forecast-card">
+                <div class="forecast-card-header">
+                    <h3>Daily trends</h3>
+                    <div class="forecast-legend">
+                        <span class="legend-item"><span class="legend-color" style="background: #4a90e2;"></span> Rain (mm)</span>
+                        <span class="legend-item"><span class="legend-color" style="background: #e67e22;"></span> Temp (°C)</span>
+                        <span class="legend-item"><span class="legend-color" style="background: #3498db;"></span> Humidity (%)</span>
+                        <span class="legend-item"><span class="legend-color" style="background: #9b59b6;"></span> SPM (µg/m³)</span>
+                    </div>
+                </div>
+                <div class="forecast-chart-container">
+                    <canvas id="daily-trends-chart"></canvas>
+                </div>
+                <div class="forecast-footer">
+                    <span class="forecast-note">Model resolution: 1h • Aggregated daily</span>
+                    <button class="forecast-btn">
+                        <i class="fas fa-paperclip"></i>
+                        Per day
+                    </button>
+                </div>
+            </div>
+            <div class="forecast-card">
+                <div class="forecast-card-header">
+                    <h3>Wind profile</h3>
+                    <p class="forecast-subtitle">Direction & gusts</p>
+                </div>
+                <div class="forecast-chart-container">
+                    <canvas id="wind-profile-chart"></canvas>
+                </div>
+            </div>
+            <div class="forecast-card">
+                <div class="forecast-card-header">
+                    <h3>SPM overview</h3>
+                    <p class="forecast-subtitle">PM2.5 / PM10 composite</p>
+                </div>
+                <div class="forecast-chart-container">
+                    <canvas id="spm-overview-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Breakdown Table -->
+    <section class="table-section">
+        <h2 class="section-title">Daily breakdown</h2>
+        <div class="table-container">
+            <table class="daily-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Rain (mm)</th>
+                        <th>Temp (°C)</th>
+                        <th>Humidity (%)</th>
+                        <th>Wind (km/h)</th>
+                        <th>SPM (µg/m³)</th>
+                        <th>Summary</th>
+                    </tr>
+                </thead>
+                <tbody id="daily-table-body">
+                    <!-- Data will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        <div class="table-footer">
+            <p class="table-note">SPM reported as daily mean; peaks may be higher during rush hours.</p>
+            <button class="export-btn">
+                <i class="fas fa-download"></i>
+                Export CSV
+            </button>
+        </div>
+    </section>
+
+    <!-- Risk & Advisories -->
+    <section class="advisories-section">
+        <h2 class="section-title">Risk & advisories</h2>
+        <div class="advisories-grid">
+            <div class="advisory-card">
+                <div class="advisory-header">
+                    <i class="fas fa-cloud-rain"></i>
+                    <span class="advisory-label">Rain advisory</span>
+                </div>
+                <div class="advisory-value" id="rain-advisory-value">--% chance</div>
+                <button class="advisory-action-btn green" id="rain-advisory-btn">Carry umbrella</button>
+                <p class="advisory-detail" id="rain-advisory-detail">--</p>
+            </div>
+            <div class="advisory-card">
+                <div class="advisory-header">
+                    <i class="fas fa-sun"></i>
+                    <span class="advisory-label">Heat comfort</span>
+                </div>
+                <div class="advisory-value" id="heat-advisory-value">-- °C max</div>
+                <button class="advisory-action-btn beige" id="heat-advisory-btn">Comfortable</button>
+                <p class="advisory-detail" id="heat-advisory-detail">--</p>
+            </div>
+            <div class="advisory-card">
+                <div class="advisory-header">
+                    <i class="fas fa-leaf"></i>
+                    <span class="advisory-label">Air particles (SPM)</span>
+                </div>
+                <div class="advisory-value" id="air-advisory-value">-- µg/m³</div>
+                <button class="advisory-action-btn beige" id="air-advisory-btn">Moderate</button>
+                <p class="advisory-detail" id="air-advisory-detail">--</p>
+            </div>
+            <div class="advisory-card">
+                <div class="advisory-header">
+                    <i class="fas fa-wind"></i>
+                    <span class="advisory-label">Wind Impact</span>
+                </div>
+                <div class="advisory-value" id="wind-advisory-value">-- km/h gusts</div>
+                <button class="advisory-action-btn beige" id="wind-advisory-btn">Breezy</button>
+                <p class="advisory-detail" id="wind-advisory-detail">--</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-copyright">© 2023 ClimateSense</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy</a>
+                <a href="#" class="footer-link">Terms</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="weather.js"></script>
+</body>
+</html>
+
